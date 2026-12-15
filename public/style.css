@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#f8fafc;font-family:Arial,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:20px}
+.hero{text-align:center;padding:28px 12px}
+.logo{display:inline-block;background:#ef4444;color:white;font-weight:900;padding:8px 14px;border-radius:10px;letter-spacing:2px}
+.hero h1{font-size:30px;margin:14px 0 8px}
+.hero p{color:#cbd5e1;margin:8px 0}
+.hero strong{display:block;color:#86efac;margin:14px 0}
+.panel{background:#151f31;border:1px solid #29364b;border-radius:16px;padding:20px;margin:16px 0}
+.panel h2{margin:0 0 16px;font-size:21px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.role{background:#202d42;border:1px solid #3b4b63;color:white;text-align:left;border-radius:12px;padding:14px;min-height:78px}
+.role b,.role span{display:block}
+.role span{font-size:12px;color:#cbd5e1;margin-top:7px}
+.role.active{border:2px solid #38bdf8;background:#18344b}
+label{display:block;font-weight:bold;margin:10px 0}
+textarea{width:100%;resize:vertical;border-radius:10px;border:1px solid #475569;background:#0b1220;color:white;padding:13px;font:inherit;line-height:1.5}
+.send{width:100%;margin-top:12px;background:#16a34a;color:white;border:0;border-radius:10px;padding:15px;font-size:16px;font-weight:bold}
+.send:disabled{opacity:.6}
+.status{color:#fbbf24;min-height:20px;font-size:14px}
+.answer{white-space:pre-wrap;line-height:1.6;color:#e2e8f0;min-height:70px}
+.answer-panel{border-color:#25634a}
+footer{text-align:center;color:#94a3b8;font-size:12px;padding:18px}
+@media(max-width:480px){.wrap{padding:12px}.roles{grid-template-columns:1fr}.hero h1{font-size:26px}.panel{padding:16px}}
