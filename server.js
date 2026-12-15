@@ -28,7 +28,7 @@ app.post("/api/chat", async (req, res) => {
 
     const prompt = `${roleInstructions[role]}\n\nQoidalar: Faqat o'zbek tilida, sodda va amaliy javob ber. Keraksiz va'dalar berma. Instagram akkauntiga kira olishingni yoki post joylay olishingni aytma. Mavjud bo'lmagan statistika yoki natijalarni to'qima. Javobni sarlavha va punktlar bilan tartibla.\n\nFoydalanuvchi topshirig'i:\n${task.trim()}`;
 
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
