@@ -24,9 +24,16 @@
 <button class="role" data-role="analyst"><b>Analitik</b><span>Natijalarni tahlil qilish</span></button>
 <button class="role" data-role="manager"><b>Instagram menejer</b><span>Kontent reja va o‘sish</span></button>
 </div>
-<label for="task">Topshiriq</label>
-<textarea id="task" rows="5" placeholder="Topshiriq yozing..."></textarea>
-<button id="send" class="send">AI javobini olish</button>
+<label for="task">Buyruq bering</label>
+<div class="commands" aria-label="Tezkor buyruqlar">
+<button type="button" class="command" data-command="@live.00790 uchun bugungi kunga 3 ta kreativ Reels g‘oyasi, kuchli boshlanishi va ssenariysini tayyorla.">🎬 Reels yarat</button>
+<button type="button" class="command" data-command="@live.00790 uchun 30 kunlik Instagram kontent rejasini tuz.">📅 30 kunlik reja</button>
+<button type="button" class="command" data-command="AI fantastik uslubida 60 soniyalik Reels uchun sahnama-sahna video prompt, diktor matni va subtitr tayyorla.">🤖 AI video ssenariysi</button>
+<button type="button" class="command" data-command="@live.00790 shaxsiy blogi uchun bio, profil tavsifi va auditoriyani jalb qiladigan 5 ta post g‘oyasini yoz.">✨ Profilni rivojlantir</button>
+</div>
+<textarea id="task" rows="5" placeholder="Masalan: Bugun uchun 3 ta kreativ Reels tayyorla..."></textarea>
+<button id="send" class="send">Buyruqni bajarish</button>
+<p class="hint">Hozircha AI reja, matn, ssenariy va prompt tayyorlaydi. Instagram’ga avtomatik joylash va tayyor MP4 video yaratish alohida ulanishlarni talab qiladi.</p>
 <p id="status" class="status"></p>
 </section>
 <section class="panel">
