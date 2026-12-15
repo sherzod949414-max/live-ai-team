@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LIVE AI TEAM</title>
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
 <style>html,body{min-height:100%;background:#0b1220!important;color:#f8fafc!important}body{margin:0;font-family:Arial,sans-serif}</style>
 </head>
 <body>
@@ -12,35 +12,40 @@
 <header class="hero">
 <div class="logo">LIVE</div>
 <h1>LIVE AI TEAM</h1>
-<p>Instagram uchun AI yordamchilar jamoasi</p>
-<strong>Maqsad: ko‘proq obunachi</strong>
-<p>@live.00790 uchun AI yordamchilar</p>
+<p>Siz buyruq berasiz. Direktor jamoani boshqaradi.</p>
+<strong>@live.00790 — yagona boshqaruv markazi</strong>
 </header>
 <section class="panel">
-<h2>Jamoa rollari</h2>
-<div class="roles">
-<button class="role active" data-role="director"><b>Direktor</b><span>Strategiya va nazorat</span></button>
-<button class="role" data-role="videographer"><b>Videograf</b><span>Reels g‘oya va ssenariy</span></button>
-<button class="role" data-role="analyst"><b>Analitik</b><span>Natijalarni tahlil qilish</span></button>
-<button class="role" data-role="manager"><b>Instagram menejer</b><span>Kontent reja va o‘sish</span></button>
-</div>
-<label for="task">Buyruq bering</label>
+<h2>Direktorga buyruq bering</h2>
+<p class="hint">Siz faqat Direktor bilan ishlaysiz. Direktor vazifalarni Videograf, Analitik va Instagram menejeriga avtomatik taqsimlaydi.</p>
+<label for="task">Sizning buyruqingiz</label>
 <div class="commands" aria-label="Tezkor buyruqlar">
-<button type="button" class="command" data-command="@live.00790 uchun bugungi kunga 3 ta kreativ Reels g‘oyasi, kuchli boshlanishi va ssenariysini tayyorla.">🎬 Reels yarat</button>
-<button type="button" class="command" data-command="@live.00790 uchun 30 kunlik Instagram kontent rejasini tuz.">📅 30 kunlik reja</button>
-<button type="button" class="command" data-command="AI fantastik uslubida 60 soniyalik Reels uchun sahnama-sahna video prompt, diktor matni va subtitr tayyorla.">🤖 AI video ssenariysi</button>
-<button type="button" class="command" data-command="@live.00790 shaxsiy blogi uchun bio, profil tavsifi va auditoriyani jalb qiladigan 5 ta post g‘oyasini yoz.">✨ Profilni rivojlantir</button>
+<button type="button" class="command" data-command="@live.00790 uchun bugungi kunga kreativ Reels loyihasini tayyorla.">🎬 Reels loyihasi</button>
+<button type="button" class="command" data-command="@live.00790 uchun 30 kunlik to'liq kontent rejasini tayyorla.">📅 30 kunlik reja</button>
+<button type="button" class="command" data-command="AI yordamida video yaratish bo'yicha amaliy loyiha tayyorla.">🤖 AI video</button>
+<button type="button" class="command" data-command="@live.00790 profilini rivojlantirish strategiyasini ishlab chiq.">✨ Profil strategiyasi</button>
 </div>
-<textarea id="task" rows="5" placeholder="Masalan: Bugun uchun 3 ta kreativ Reels tayyorla..."></textarea>
-<button id="send" class="send">Buyruqni bajarish</button>
-<p class="hint">Hozircha AI reja, matn, ssenariy va prompt tayyorlaydi. Instagram’ga avtomatik joylash va tayyor MP4 video yaratish alohida ulanishlarni talab qiladi.</p>
-<p id="status" class="status"></p>
+<textarea id="task" rows="5" placeholder="Masalan: Birinchi Reelsni tayyorla, vazifalarni taqsimla va yakuniy hisobot ber..."></textarea>
+<button id="send" class="send">Direktorga yuborish va jamoani ishga tushirish</button>
+<p id="status" class="status" aria-live="polite"></p>
 </section>
 <section class="panel">
-<h2>AI javobi</h2>
-<div id="answer" class="answer">Javob shu yerda chiqadi.</div>
+<h2>Jamoa ish jarayoni</h2>
+<p class="hint">Har bir mutaxassisning holati va natijasi shu yerda ko‘rinadi.</p>
+<div id="teamProgress" class="team-progress">
+<div class="step"><b>Direktor</b><span>Buyruqni kutmoqda</span></div>
+<div class="step"><b>Videograf</b><span>Vazifani kutmoqda</span></div>
+<div class="step"><b>Analitik</b><span>Vazifani kutmoqda</span></div>
+<div class="step"><b>Instagram menejeri</b><span>Vazifani kutmoqda</span></div>
+<div class="step"><b>Yakuniy hisobot</b><span>Jamoa ishini kutmoqda</span></div>
+</div>
 </section>
+<section class="panel">
+<h2>Direktorning yakuniy hisoboti</h2>
+<div id="answer" class="answer">Jamoa ishini tugatgach, umumiy natija shu yerda chiqadi.</div>
+</section>
+<p class="hint">Eslatma: AI matn, reja, ssenariy va promptlar tayyorlaydi. Instagramga avtomatik joylash, akkaunt statistikalarini olish va MP4 video yaratish uchun alohida xizmatlar hamda ruxsatlar kerak.</p>
 </main>
-<script src="/app.js?v=4"></script>
+<script src="/app.js?v=5"></script>
 </body>
 </html>
