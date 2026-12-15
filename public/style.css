@@ -22,3 +22,8 @@ textarea{width:100%;resize:vertical;border-radius:10px;border:1px solid #475569;
 .answer-panel{border-color:#25634a}
 footer{text-align:center;color:#94a3b8;font-size:12px;padding:18px}
 @media(max-width:480px){.wrap{padding:12px}.roles{grid-template-columns:1fr}.hero h1{font-size:26px}.panel{padding:16px}}
+.commands{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+.command{background:#202d42;border:1px solid #3b4b63;color:#e2e8f0;border-radius:10px;padding:11px 9px;text-align:left;font-weight:600;cursor:pointer}
+.command:hover{border-color:#38bdf8;background:#18344b}
+.hint{color:#94a3b8;font-size:12px;line-height:1.5;margin:12px 0 0}
+@media(max-width:480px){.commands{grid-template-columns:1fr}}
