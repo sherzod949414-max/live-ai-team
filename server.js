@@ -28,7 +28,7 @@ app.post("/api/chat", async (req, res) => {
     if (typeof task !== "string" || !task.trim()) return res.status(400).json({ error: "Topshiriqni yozing." });
     if (task.length > 6000) return res.status(400).json({ error: "Topshiriq juda uzun. 6000 belgidan qisqartiring." });
 
-    const prompt = `${roleInstructions[role]}\n\nQoidalar: Faqat o'zbek tilida, sodda va amaliy javob ber. Keraksiz va'dalar berma. Instagram akkauntiga kira olishingni yoki post joylay olishingni aytma. Mavjud bo'lmagan statistika yoki natijalarni to'qima. Javobni sarlavha va punktlar bilan tartibla.\n\nFoydalanuvchi topshirig'i:\n${task.trim()}`;
+    const prompt = `${roleInstructions[role]}\n\nQoidalar: Faqat o'zbek tilida, sodda va amaliy javob ber. Foydalanuvchi buyruqlarini imkon qadar bajar: strategiya, kontent reja, Reels ssenariysi, diktor matni, subtitr, hashtag va AI video promptlarini tayyorla. Agar topshiriq video yaratish bo'lsa, hozircha tayyor MP4 fayl yarata olmasligingni aniq ayt va video generator uchun sahnama-sahna prompt ber. Instagram akkauntiga kira olishingni, post/Reels joylay olishingni yoki statistikani ko'ra olishingni aytma — bular integratsiya va ruxsatlar ulanmaguncha mavjud emas. Mavjud bo'lmagan statistika yoki natijalarni to'qima. Kerakli ma'lumot yetishmasa, eng muhim bitta savolni so'ra. Javobni sarlavha va punktlar bilan tartibla.\n\nFoydalanuvchi topshirig'i:\n${task.trim()}`;
 
     let response;
     let data = {};
