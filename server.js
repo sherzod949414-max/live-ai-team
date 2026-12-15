@@ -1,0 +1,58 @@
+import express from "express";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const app = express();
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json({ limit: "30kb" }));
+app.use(express.static(path.join(__dirname, "public")));
+
+const roleInstructions = {
+  director: "Sen LIVE AI TEAM direktorisan. Instagram akkaunt @live.00790 uchun o'sish strategiyasi tuz, ustuvor vazifalarni belgilagin va aniq reja ber.",
+  videographer: "Sen LIVE AI TEAM videografisan. @live.00790 uchun Reels g'oyalari, kuchli hook, ssenariy, kadrlar rejasi va chaqiriq (CTA) tayyorla.",
+  analyst: "Sen LIVE AI TEAM analitiksan. Faqat foydalanuvchi bergan raqamlar asosida tahlil qil. Raqamlar berilmagan bo'lsa, ularni o'ylab topma; qaysi statistikalar kerakligini so'ra.",
+  manager: "Sen LIVE AI TEAM Instagram menejerisan. @live.00790 uchun kontent kalendari, Stories/Post/Reels rejasi, auditoriya bilan muloqot va organik o'sish tavsiyalarini ber."
+};
+
+app.post("/api/chat", async (req, res) => {
+  try {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) return res.status(503).json({ error: "Serverda GEMINI_API_KEY sozlanmagan. Render Environment bo'limiga kalit kiriting." });
+
+    const { role, task } = req.body || {};
+    if (!roleInstructions[role]) return res.status(400).json({ error: "Jamoa rolini tanlang." });
+    if (typeof task !== "string" || !task.trim()) return res.status(400).json({ error: "Topshiriqni yozing." });
+    if (task.length > 6000) return res.status(400).json({ error: "Topshiriq juda uzun. 6000 belgidan qisqartiring." });
+
+    const prompt = `${roleInstructions[role]}\n\nQoidalar: Faqat o'zbek tilida, sodda va amaliy javob ber. Keraksiz va'dalar berma. Instagram akkauntiga kira olishingni yoki post joylay olishingni aytma. Mavjud bo'lmagan statistika yoki natijalarni to'qima. Javobni sarlavha va punktlar bilan tartibla.\n\nFoydalanuvchi topshirig'i:\n${task.trim()}`;
+
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey
+      },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.7, maxOutputTokens: 1400 }
+      })
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const message = data?.error?.message || `Gemini xatosi: HTTP ${response.status}`;
+      return res.status(response.status === 429 ? 429 : 502).json({ error: message });
+    }
+
+    const answer = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim();
+    if (!answer) return res.status(502).json({ error: "AI javob qaytarmadi. Birozdan keyin qayta urinib ko'ring." });
+    res.json({ answer });
+  } catch (error) {
+    res.status(500).json({ error: "Serverda xatolik yuz berdi. Keyinroq qayta urinib ko'ring." });
+  }
+});
+
+app.get("*", (req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
+app.listen(PORT, "0.0.0.0", () => console.log(`LIVE AI TEAM server ${PORT} portda ishga tushdi`));
