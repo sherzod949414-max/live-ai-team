@@ -3,7 +3,14 @@ const taskEl = document.getElementById("task");
 const sendBtn = document.getElementById("send");
 const statusEl = document.getElementById("status");
 const answerEl = document.getElementById("answer");
+const commandButtons = [...document.querySelectorAll(".command")];
 let selectedRole = "director";
+
+commandButtons.forEach(button => button.addEventListener("click", () => {
+  taskEl.value = button.dataset.command;
+  taskEl.focus();
+  statusEl.textContent = "Buyruq tayyor. Yuborish tugmasini bosing.";
+}));
 
 roleButtons.forEach(button => button.addEventListener("click", () => {
   selectedRole = button.dataset.role;
@@ -36,6 +43,6 @@ sendBtn.addEventListener("click", async () => {
     statusEl.textContent = error.message || "Internet yoki server bilan muammo.";
   } finally {
     sendBtn.disabled = false;
-    sendBtn.textContent = "AI javobini olish";
+    sendBtn.textContent = "Buyruqni bajarish";
   }
 });
