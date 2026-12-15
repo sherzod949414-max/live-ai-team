@@ -1,1 +1,8 @@
-{"name":"LIVE AI TEAM","short_name":"LIVE AI TEAM","start_url":"./index.html","display":"standalone","background_color":"#0b1020","theme_color":"#111827","lang":"uz"}
+{
+  "name": "LIVE AI TEAM",
+  "short_name": "LIVE AI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#111827"
+}
