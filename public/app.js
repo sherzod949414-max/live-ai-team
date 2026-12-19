@@ -1,4 +1,5 @@
 const taskEl = document.getElementById("task");
+const imageEl = document.getElementById("chartImage");
 const sendBtn = document.getElementById("send");
 const statusEl = document.getElementById("status");
 const answerEl = document.getElementById("answer");
@@ -97,10 +98,23 @@ sendBtn.addEventListener("click", async () => {
   statusEl.textContent = "Direktor jamoani ishga tushirmoqda.";
   answerEl.textContent = "Jamoa ishlamoqda. Mutaxassislar natijalari jarayon davomida ko‘rinadi.";
   try {
+    let imageData = null;
+    let imageMime = null;
+    const file = imageEl?.files?.[0];
+    if (file) {
+      if (file.size > 7 * 1024 * 1024) throw new Error("Rasm 7 MB dan kichik bo‘lishi kerak.");
+      imageMime = file.type;
+      imageData = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(",")[1]);
+        reader.onerror = () => reject(new Error("Rasmni o‘qib bo‘lmadi."));
+        reader.readAsDataURL(file);
+      });
+    }
     const response = await fetch("/api/team/start", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ task })
+      body: JSON.stringify({ task, imageData, imageMime })
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || "Buyruq yuborilmadi.");
