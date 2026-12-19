@@ -25,7 +25,10 @@
 <button type="button" class="command" data-command="M1 dan W1 gacha timeframe tahlili, moslik va ziddiyatlarni tekshir.">🕒 Multi-timeframe</button>
 <button type="button" class="command" data-command="Bozorga ta’sir qiluvchi iqtisodiy yangiliklar va sessiyalarni tahlil qilish metodini tayyorla.">📰 Yangiliklar</button>
 </div>
-<textarea id="task" rows="5" placeholder="Masalan: Barcha instrumentlarni tahlil qil, lekin jonli ma’lumot bo‘lmasa aniq narx yoki signal to‘qima..."></textarea>
+<textarea id="task" rows="5" placeholder="Masalan: Shu grafikni tahlil qil. BUY/SELL kirish zonasi, TP1-TP3 va SL darajalarini ko‘rsat."></textarea>
+<label for="chartImage">MT5 grafik skrinshoti (ixtiyoriy, telefoningizdan tanlang)</label>
+<input id="chartImage" type="file" accept="image/png,image/jpeg,image/webp">
+<p class="hint">Skrinshot asosida tahlil qiladi. Bu hali uzluksiz jonli narx oqimi emas; rasmda ko‘rinmagan narxlarni taxmin qilmaydi.</p>
 <button id="send" class="send">Direktorga yuborish va jamoani ishga tushirish</button>
 <p id="status" class="status" aria-live="polite"></p>
 </section>
@@ -44,7 +47,7 @@
 <h2>Direktorning bozor bo‘yicha yakuniy hisoboti</h2>
 <div id="answer" class="answer">Jamoa ishini tugatgach, umumiy natija shu yerda chiqadi.</div>
 </section>
-<p class="hint">Eslatma: AI tahlilni bajaradi. Jonli MT5 kotirovkalari uchun desktop terminal va xavfsiz server ko‘prigi kerak. Avtomatik savdo yoqilmagan.</p>
+<p class="hint">Ishlash tartibi: MT5’dan grafik skrinshotini yuklang, timeframe va instrumentni yozing, jamoa kirish/chiqish zonalarini tahlil qiladi. Avtomatik savdo yo‘q. Jonli uzluksiz kotirovka alohida MT5 server ko‘prigini talab qiladi.</p>
 </main>
 <script src="/app.js?v=6"></script>
 </body>
