@@ -15,9 +15,14 @@ commandButtons.forEach(button => button.addEventListener("click", () => {
 
 const labels = [
   ["director", "Direktor"],
-  ["videographer", "Videograf"],
-  ["analyst", "Analitik"],
-  ["manager", "Instagram menejeri"],
+  ["charts", "Grafik tahlilchisi"],
+  ["timeframes", "Timeframe kuzatuvchisi"],
+  ["news", "Yangiliklar tahlilchisi"],
+  ["signals", "Signal va sessiya mutaxassisi"],
+  ["instruments", "Instrumentlar tahlilchisi"],
+  ["mt5", "MT5 mutaxassisi"],
+  ["risk", "Risk va hisob-kitob mutaxassisi"],
+  ["research", "Statistika tadqiqotchisi"],
   ["final", "Yakuniy hisobot"]
 ];
 const statusLabels = { queued: "Navbatda", working: "Ishlamoqda…", done: "Bajarildi", error: "Xatolik" };
