@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
-app.use(express.json({ limit: "30kb" }));
+app.use(express.json({ limit: "12mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -22,15 +22,17 @@ const agents = [
   { id: "research", name: "Statistika va strategiya tadqiqotchisi", instruction: "Strategiya gipotezasi, backtest, out-of-sample, win rate, expectancy, drawdown va statistik ahamiyatni bahola. Sinovsiz strategiyani foydali deb e'lon qilma." }
 ];
 
-async function askGemini(prompt, maxTokens = 1300) {
+async function askGemini(prompt, maxTokens = 1300, image = null) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error("Serverda GEMINI_API_KEY sozlanmagan.");
   let response, data = {};
   for (let attempt = 0; attempt < 3; attempt++) {
+    const parts = [{ text: prompt }];
+    if (image?.data && image?.mimeType) parts.push({ inlineData: { mimeType: image.mimeType, data: image.data } });
     response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.7, maxOutputTokens: maxTokens } })
+      body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0.4, maxOutputTokens: maxTokens } })
     });
     data = await response.json().catch(() => ({}));
     if (response.ok || ![429, 500, 502, 503, 504].includes(response.status) || attempt === 2) break;
@@ -49,14 +51,14 @@ async function runTeam(job) {
   try {
     job.status = "working";
     job.steps.director = { status: "working", detail: "Buyruqni tahlil qilib, vazifalarni taqsimlamoqda..." };
-    const brief = await askGemini(`Sen LIVE AI TEAM direktorisan. Foydalanuvchi buyruğini tahlil qil va uni bozor tahlili bo'yicha mutaxassislarga aniq, bir-birini to'ldiradigan vazifalarga ajrat. Yakunda umumiy maqsad va sifat talablarini yoz. Mutaxassislardan foydalanuvchiga savol berishni so'rama.\n\n${commonRules}\n\nBUYRUQ:\n${job.task}\n\nTaqsimot: Grafik tahlilchisi, Timeframe kuzatuvchisi, Yangiliklar tahlilchisi, Signal va sessiya mutaxassisi, Instrumentlar tahlilchisi, MT5 mutaxassisi, Risk mutaxassisi, Statistika tadqiqotchisi.`, 900);
+    const brief = await askGemini(`Sen LIVE AI TEAM direktorisan. Foydalanuvchi buyruğini tahlil qil va uni bozor tahlili bo'yicha mutaxassislarga aniq, bir-birini to'ldiradigan vazifalarga ajrat. Yakunda umumiy maqsad va sifat talablarini yoz. Mutaxassislardan foydalanuvchiga savol berishni so'rama.\n\n${commonRules}\n\nBUYRUQ:\n${job.task}\n\nTaqsimot: Grafik tahlilchisi, Timeframe kuzatuvchisi, Yangiliklar tahlilchisi, Signal va sessiya mutaxassisi, Instrumentlar tahlilchisi, MT5 mutaxassisi, Risk mutaxassisi, Statistika tadqiqotchisi.`, 900, job.image);
     job.brief = brief;
     job.steps.director = { status: "done", detail: "Vazifalar taqsimlandi.", result: brief };
 
     const specialistResults = await Promise.all(agents.map(async agent => {
       job.steps[agent.id] = { status: "working", detail: "Vazifani bajarmoqda..." };
       try {
-        const result = await askGemini(`Sen LIVE AI TEAM jamoasining ${agent.name} mutaxassisisan.\n\n${commonRules}\n\nDIREKTOR TOPSHIRIG'I:\n${brief}\n\nFOYDALANUVCHINING ASL BUYRUG'I:\n${job.task}\n\nSENING MUTAXASSISLIK VAZIFANG:\n${agent.instruction}\n\nFaqat o'z vazifang bo'yicha tayyor, amalda ishlatish mumkin bo'lgan natija ber. Boshqa mutaxassis ishini takrorlama.`, 1300);
+        const result = await askGemini(`Sen LIVE AI TEAM jamoasining ${agent.name} mutaxassisisan.\n\n${commonRules}\n\nDIREKTOR TOPSHIRIG'I:\n${brief}\n\nFOYDALANUVCHINING ASL BUYRUG'I:\n${job.task}\n\nSENING MUTAXASSISLIK VAZIFANG:\n${agent.instruction}\n\nFaqat o'z vazifang bo'yicha tayyor, amalda ishlatish mumkin bo'lgan natija ber. Boshqa mutaxassis ishini takrorlama.`, 1300, job.image);
         job.steps[agent.id] = { status: "done", detail: "Ish yakunlandi.", result };
         return { name: agent.name, result };
       } catch (error) {
@@ -66,7 +68,7 @@ async function runTeam(job) {
     }));
 
     job.steps.final = { status: "working", detail: "Direktor mutaxassislar natijalarini birlashtirmoqda..." };
-    const final = await askGemini(`Sen LIVE AI TEAM direktorisan. Quyidagi mutaxassislar natijalarini tekshir, takrorlarni olib tashla va foydalanuvchiga yagona, tartibli, bajarishga tayyor yakuniy javob ber. Qaysi ish bajarilmagan yoki integratsiya talab qilishini ochiq ayt. Hech qachon bajarilmagan ishni bajarildi deb ko'rsatma.\n\n${commonRules}\n\nASL BUYRUQ:\n${job.task}\n\nDIREKTOR REJASI:\n${brief}\n\nMUTAXASSISLAR NATIJALARI:\n${specialistResults.map(x => `### ${x.name}\n${x.result || x.error}`).join("\n\n")}\n\nYakuniy hisobotni o'zbek tilida yoz.`, 1800);
+    const final = await askGemini(`Sen LIVE AI TEAM direktorisan. Quyidagi mutaxassislar natijalarini tekshir, takrorlarni olib tashla va foydalanuvchiga yagona, tartibli, bajarishga tayyor yakuniy javob ber. Qaysi ish bajarilmagan yoki integratsiya talab qilishini ochiq ayt. Hech qachon bajarilmagan ishni bajarildi deb ko'rsatma.\n\n${commonRules}\n\nASL BUYRUQ:\n${job.task}\n\nDIREKTOR REJASI:\n${brief}\n\nMUTAXASSISLAR NATIJALARI:\n${specialistResults.map(x => `### ${x.name}\n${x.result || x.error}`).join("\n\n")}\n\nYakuniy hisobotni o'zbek tilida yoz.`, 1800, job.image);
     job.final = final;
     job.steps.final = { status: "done", detail: "Yakuniy hisobot tayyor.", result: final };
     job.status = "done";
@@ -79,11 +81,12 @@ async function runTeam(job) {
 }
 
 app.post("/api/team/start", (req, res) => {
-  const { task } = req.body || {};
+  const { task, imageData, imageMime } = req.body || {};
   if (typeof task !== "string" || !task.trim()) return res.status(400).json({ error: "Direktorga buyruq yozing." });
+  if (imageData && (!["image/jpeg","image/png","image/webp"].includes(imageMime) || typeof imageData !== "string" || imageData.length > 10_000_000)) return res.status(400).json({ error: "Rasm JPEG, PNG yoki WEBP bo‘lsin va 7 MB dan oshmasin." });
   if (task.length > 6000) return res.status(400).json({ error: "Buyruq juda uzun. 6000 belgidan qisqartiring." });
   if (!process.env.GEMINI_API_KEY) return res.status(503).json({ error: "Serverda GEMINI_API_KEY sozlanmagan." });
-  const job = { id: randomUUID(), task: task.trim(), status: "queued", createdAt: Date.now(), steps: {
+  const job = { id: randomUUID(), task: task.trim(), image: imageData ? { data: imageData, mimeType: imageMime } : null, status: "queued", createdAt: Date.now(), steps: {
     director: { status: "queued", detail: "Direktor buyruqni qabul qildi." },
     charts: { status: "queued", detail: "Direktor vazifasini kutmoqda." },
     timeframes: { status: "queued", detail: "Direktor vazifasini kutmoqda." },
