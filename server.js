@@ -12,9 +12,14 @@ app.use(express.static(path.join(__dirname, "public")));
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const jobs = new Map();
 const agents = [
-  { id: "videographer", name: "Videograf", instruction: "Reels g'oyalari, kuchli hook, sahnama-sahna ssenariy, diktor matni, subtitr va video generator promptlarini tayyorla." },
-  { id: "analyst", name: "Analitik", instruction: "Auditoriya, maqsad, kontent strategiyasi va o'lchash mezonlarini tahlil qil. Haqiqiy statistika berilmagan bo'lsa, raqamlarni to'qima." },
-  { id: "manager", name: "Instagram menejeri", instruction: "Kontent jadvali, caption, CTA, hashtaglar, Stories va auditoriya bilan muloqot rejasini tayyorla." }
+  { id: "charts", name: "Grafik tahlilchisi", instruction: "OHLC narx ma'lumotlari yoki grafikdan trend, support/resistance, market structure, candlestick va indikatorlarni tahlil qil. Ma'lumot bo'lmasa, narx darajalarini to'qima." },
+  { id: "timeframes", name: "Timeframe kuzatuvchisi", instruction: "M1, M5, M15, M30, H1, H4, D1 va W1 kontekstlarini solishtir; yuqori va past timeframe mosligini bahola. Yetishmagan timeframe ma'lumotini aniq ko'rsat." },
+  { id: "news", name: "Yangiliklar tahlilchisi", instruction: "Faqat taqdim etilgan yangiliklar va iqtisodiy kalendar ma'lumotlarini bahola; sana, manba va ta'sir darajasini ajrat. Internetga real vaqt ulanishi bo'lmasa, yangiliklarni tekshirdim deb da'vo qilma." },
+  { id: "signals", name: "Signal va sessiya mutaxassisi", instruction: "Shartli BUY/SELL/WAIT ssenariylarini, tasdiqlash shartlarini, entry zonasi, invalidation, SL va TP mantiqini yoz. Jonli kotirovka bo'lmasa, aniq joriy entry narxini bermagin." },
+  { id: "instruments", name: "Instrumentlar tahlilchisi", instruction: "Forex, metallar, energiya, indekslar, aksiyalar va kripto aktivlarini toifalab, likvidlik, spread va savdo soatlari xavflarini bahola. Brokerda mavjud bo'lmagan symbolni mavjud deb ko'rsatma." },
+  { id: "mt5", name: "MT5 mutaxassisi", instruction: "AMarkets MT5 symbol nomlari, suffixlar, timeframe va ma'lumot ko'prigi talablarini tekshir. Android ilovasi mustaqil ravishda serverga barcha chartlarni uzatadi deb aytma." },
+  { id: "risk", name: "Risk va hisob-kitob mutaxassisi", instruction: "Risk/reward, pozitsiya hajmi uchun formula, SL masofasi, spread va ehtimoliy zarar hisobini tushuntir. Hisob balansi va contract specification bo'lmasa, lot hajmini taxmin qilma." },
+  { id: "research", name: "Statistika va strategiya tadqiqotchisi", instruction: "Strategiya gipotezasi, backtest, out-of-sample, win rate, expectancy, drawdown va statistik ahamiyatni bahola. Sinovsiz strategiyani foydali deb e'lon qilma." }
 ];
 
 async function askGemini(prompt, maxTokens = 1300) {
@@ -38,13 +43,13 @@ async function askGemini(prompt, maxTokens = 1300) {
   return answer;
 }
 
-const commonRules = "Faqat o'zbek tilida, sodda va amaliy yoz. @live.00790 sahifasining umumiy yo'nalishi: sun'iy intellekt, IT, ta'lim, biznes, ko'ngilochar AI videolar, foydali ilovalar va AI yordamida avtomatlashtirish. Foydalanuvchidan alohida savol so'rama; ma'lumot yetishmasa, aniq taxmin qilmasdan, mavjud ma'lumot bilan eng yaxshi natijani tayyorla. Instagramga kira olishingni, post joylay olishingni, statistikani ko'ra olishingni yoki MP4 yaratganingni da'vo qilma. Isbotsiz raqam va faktlarni to'qima.";
+const commonRules = "Faqat o'zbek tilida, sodda va amaliy yoz. Loyiha: AMarkets MT5 uchun bozor tahlili va signal yordamchi AI jamoasi. Foydalanuvchi barcha instrumentlarni qamrab olishni xohlaydi. Jonli kotirovka, chart, iqtisodiy kalendar yoki yangiliklar serverga ulanmagan bo'lsa, ularni tekshirdim deb da'vo qilma; joriy narx, entry, SL/TP yoki yangilikni to'qima. Ma'lumot manbasi va vaqt tamg'asini ko'rsat; ma'lumot yo'q bo'lsa, WAIT/MA'LUMOT KERAK holatini ber. Signal foyda kafolati emas. Avtomatik order ochish/yopish taqiqlangan; faqat tahlil va demo sinov. Login, parol, investor paroli yoki API kalitini so'rama. Har bir xulosada taxmin, tasdiqlash sharti va bekor bo'lish darajasini ajrat.";
 
 async function runTeam(job) {
   try {
     job.status = "working";
     job.steps.director = { status: "working", detail: "Buyruqni tahlil qilib, vazifalarni taqsimlamoqda..." };
-    const brief = await askGemini(`Sen LIVE AI TEAM direktorisan. Foydalanuvchi buyruğini tahlil qil va uni quyidagi uch mutaxassis uchun aniq, bir-birini to'ldiradigan vazifalarga ajrat. Yakunda umumiy maqsad va sifat talablarini yoz. Mutaxassislardan foydalanuvchiga savol berishni so'rama.\n\n${commonRules}\n\nBUYRUQ:\n${job.task}\n\nTaqsimot: Videograf, Analitik, Instagram menejeri.`, 900);
+    const brief = await askGemini(`Sen LIVE AI TEAM direktorisan. Foydalanuvchi buyruğini tahlil qil va uni bozor tahlili bo'yicha mutaxassislarga aniq, bir-birini to'ldiradigan vazifalarga ajrat. Yakunda umumiy maqsad va sifat talablarini yoz. Mutaxassislardan foydalanuvchiga savol berishni so'rama.\n\n${commonRules}\n\nBUYRUQ:\n${job.task}\n\nTaqsimot: Grafik tahlilchisi, Timeframe kuzatuvchisi, Yangiliklar tahlilchisi, Signal va sessiya mutaxassisi, Instrumentlar tahlilchisi, MT5 mutaxassisi, Risk mutaxassisi, Statistika tadqiqotchisi.`, 900);
     job.brief = brief;
     job.steps.director = { status: "done", detail: "Vazifalar taqsimlandi.", result: brief };
 
@@ -80,9 +85,14 @@ app.post("/api/team/start", (req, res) => {
   if (!process.env.GEMINI_API_KEY) return res.status(503).json({ error: "Serverda GEMINI_API_KEY sozlanmagan." });
   const job = { id: randomUUID(), task: task.trim(), status: "queued", createdAt: Date.now(), steps: {
     director: { status: "queued", detail: "Direktor buyruqni qabul qildi." },
-    videographer: { status: "queued", detail: "Direktor vazifasini kutmoqda." },
-    analyst: { status: "queued", detail: "Direktor vazifasini kutmoqda." },
-    manager: { status: "queued", detail: "Direktor vazifasini kutmoqda." },
+    charts: { status: "queued", detail: "Direktor vazifasini kutmoqda." },
+    timeframes: { status: "queued", detail: "Direktor vazifasini kutmoqda." },
+    news: { status: "queued", detail: "Direktor vazifasini kutmoqda." },
+    signals: { status: "queued", detail: "Direktor vazifasini kutmoqda." },
+    instruments: { status: "queued", detail: "Direktor vazifasini kutmoqda." },
+    mt5: { status: "queued", detail: "Direktor vazifasini kutmoqda." },
+    risk: { status: "queued", detail: "Direktor vazifasini kutmoqda." },
+    research: { status: "queued", detail: "Direktor vazifasini kutmoqda." },
     final: { status: "queued", detail: "Mutaxassislar ishini kutmoqda." }
   }};
   jobs.set(job.id, job);
